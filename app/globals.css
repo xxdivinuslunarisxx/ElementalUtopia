@@ -3545,8 +3545,8 @@ html.dark .logoImageLight { display: none; }
 /* Gallery */
 .stallGallery {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr);
-  grid-auto-rows: clamp(280px, 34vw, 400px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(300px, 38vw, 460px);
   gap: 16px;
 }
 
@@ -3572,8 +3572,8 @@ html.dark .logoImageLight { display: none; }
   transform: scale(1.03);
 }
 
-.stallGalleryItem:nth-child(1) img { object-position: center 40%; }
-.stallGalleryItem:nth-child(3) img { object-position: center 30%; }
+.stallGalleryItem:nth-child(1) img { object-position: center 45%; }
+.stallGalleryItem:nth-child(2) img { object-position: center 30%; }
 
 .stallGalleryItem figcaption {
   position: absolute;

@@ -58,14 +58,6 @@ const galleryPhotos = [
     className: "galleryTall",
   },
   {
-    src: "/images/gallery/stall-market-jane.jpg",
-    alt: "Jane behind the Elemental Utopia coffee stall under its branded gazebo at a winter market",
-    caption: "Winter market pop-up, December 2026",
-    width: 1408,
-    height: 1056,
-    className: "galleryWide",
-  },
-  {
     src: "/images/gallery/latte-art-leaf.jpg",
     alt: "A clean leaf latte art pour in a compostable cup",
     caption: "Latte art in a compostable cup",
@@ -155,10 +147,10 @@ export default function Home() {
 
         <article className="homeFounder">
           <Image
-              src="/images/Test trading/Behind stall.jpg"
-              alt="Behind the Elemental Utopia coffee stall"
-              width={1200}
-              height={800}
+              src="/images/gallery/founder-stall-jane.jpg"
+              alt="Jane behind the counter of the Elemental Utopia coffee stall under its branded gazebo"
+              width={912}
+              height={1168}
           />
 
           <div className="homeFounderText">
@@ -211,7 +203,7 @@ export default function Home() {
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  sizes="(max-width: 800px) 100vw, 60vw"
+                  sizes="(max-width: 800px) 100vw, 50vw"
                 />
                 <figcaption>{photo.caption}</figcaption>
               </figure>
