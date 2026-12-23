@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Our Logo",
 
   description:
-    "The story behind the Elemental Utopia logo: four classical elements around a central sun, describing both what goes into every cup and how the counter welcomes people.",
+    "The story behind the Elemental Utopia logo: four classical elements around a central sun, a map of the balance behind every cup and behind the way the coffee stall welcomes people.",
 
   alternates: {
     canonical: "https://elementalutopia.com/logo",
@@ -72,63 +72,63 @@ const elements: {
   name: string;
   theme: string;
   keywords: string[];
-  cup: string[];
-  counter: string;
+  body: string[];
+  balance: string;
 }[] = [
   {
     key: "earth",
     name: "Earth",
-    theme: "Origin and foundation",
-    keywords: ["Origin", "Soil", "Roasted bean", "Recipe"],
-    cup: [
-      "Every coffee starts in the ground. Altitude, soil and climate decide what a bean can become long before it reaches the stall, and the roast sets that potential in place.",
-      "Earth is also the recipe itself: the dose, the grind and the ratio that everything else in the cup is built on.",
+    theme: "Substance, origin and weight",
+    keywords: ["Origin", "Soil", "Roasted bean", "Weight"],
+    body: [
+      "Earth is substance, origin and weight. It begins in the soil and landscape that grew the coffee, and it stays present in the dense roasted bean, in the packed bed of ground coffee that holds its shape as water moves through it, and in the solid warmth of the cup in your hands.",
+      "That same steadiness is the calm, reliable footing of the coffee stall itself: somewhere to pause, set the day down for a moment, and stand on something solid.",
     ],
-    counter:
-      "For the person walking up, Earth is the moment of standing still. The day keeps moving around you, and a few minutes at the counter, waiting for a drink made with care, is a small piece of solid ground.",
+    balance:
+      "Without enough Earth, everything feels hollow and rushed; with too much, things grow heavy and stall. Held in balance, it is what makes a drink, and a pause in the middle of a busy day, feel real and grounding.",
   },
   {
     key: "water",
     name: "Water",
-    theme: "Extraction and flow",
-    keywords: ["98% of the cup", "Extraction", "Chemistry", "Balance"],
-    cup: [
-      "Water makes up around 98% of the cup, so it is never an afterthought. Its minerals, temperature and flow through the coffee decide what is drawn out of the grounds and what is left behind.",
-      "Pull too little and the cup tastes sharp; pull too much and it turns bitter. Balance is the job, shot after shot.",
+    theme: "Cohesion and flow",
+    keywords: ["Extraction", "Flow", "Sweetness", "Connection"],
+    body: [
+      "Water is cohesion and flow. It is the medium that draws flavour out of ground coffee and brings separate notes together into one cohesive, balanced drink. Water that is well balanced itself lets the sweetness come through cleanly rather than dulling it, so the cup tastes whole rather than flat or harsh.",
+      "It is the same quiet ease that lets people soften and connect across the counter, where a few unhurried words can be as welcome as the drink.",
     ],
-    counter:
-      "Water is also what moves easily between people. A drink in hand gives a reason to linger, to ask a question, or to talk to the person next to you in the queue. Conversation at the stall is meant to flow the same way the shot does.",
+    balance:
+      "Too much Water washes things thin; too little leaves everything sharp and unblended. In balance, it turns separate parts into something whole and comforting.",
   },
   {
     key: "fire",
     name: "Fire",
     theme: "Heat and transformation",
-    keywords: ["Heat", "Pressure", "Roast", "Momentum"],
-    cup: [
-      "Roasting turns a raw green seed, hard and grassy, into something with sweetness and depth. Without that heat, there is no flavour to extract.",
-      "At the stall, heat and pressure finish the work: a controlled temperature and steady pressure turn ground coffee into espresso, and careful steaming gives milk a smooth, glossy texture.",
+    keywords: ["Roast", "Heat", "Pressure", "Transformation"],
+    body: [
+      "Fire is heat and transformation. It is the force that roasts a raw green seed awake, turning something hard and grassy into something with sweetness and depth, and there would be nothing worth drawing out of the bean without it.",
+      "At the stall, brewing heat and pressure shaped through the shot drive water through the coffee to unlock that sweetness, bringing focused drive to the work behind the counter and a clean lift to the first sip.",
     ],
-    counter:
-      "Fire is the spark people bring with them: the start of a working morning, the focus before a deadline, the buzz of an event in full swing. The aim is to match that momentum with a drink that is ready when it is needed, without cutting corners.",
+    balance:
+      "Unchecked, Fire scorches and turns bitter; held back too far, it leaves things flat and unfinished. Directed with care, it is the spark that brings the whole experience to life.",
   },
   {
     key: "air",
     name: "Air",
-    theme: "Aroma and atmosphere",
-    keywords: ["Aroma", "Steam", "Lightness", "Atmosphere"],
-    cup: [
-      "Much of what we taste, we actually smell. Aroma is the first thing to reach you, rising with the steam before the cup is even handed over.",
-      "Air is lightness too: the fine texture of well-steamed milk and a clean, clear finish.",
+    theme: "Precision, aroma and dialogue",
+    keywords: ["Precision", "Recipe", "Aroma", "Conversation"],
+    body: [
+      "Air is precision, aroma and dialogue. It lives in the careful judgement behind every recipe, every ratio and every small adjustment made through the day, the decisions that keep each cup true to the one before it.",
+      "It is there too in the aroma rising off the cup, which carries so much of what we actually taste, and in the attentive conversation happening across the counter.",
     ],
-    counter:
-      "Around the stall, Air is the atmosphere: room to step away between meetings or out of a crowd and take a clear breath. Nothing at the counter is rushed, and nobody is hurried along.",
+    balance:
+      "Too much Air without substance is just noise and theory; too little leaves the craft careless and dull. In balance, it keeps both the coffee and the exchange clear, perceptive and alive.",
   },
 ];
 
 export default function LogoPage() {
   return (
     <div className="lgPage">
-      {/* Opening */}
+      {/* Opening: balance under tension */}
       <section className="lgHero">
         <div className="lgHeroMark">
           <LogoMark priority className="lgHeroLogo" />
@@ -137,14 +137,19 @@ export default function LogoPage() {
           <span className="homeSectionEyebrow">Our Logo</span>
           <h1>Four Elements, One Centre</h1>
           <p className="lgLead">
-            The Elemental Utopia mark places the four classical elements around
-            a sun at its centre.
+            The Elemental Utopia mark is not decorative symbolism. It is a map
+            of balance.
           </p>
           <p>
-            It began as a way of describing what goes into every cup: the bean,
-            the water, the heat and the aroma, each one needing the others. Over
-            time it has come to describe something just as important: the way
-            the counter runs, and the way people are welcomed to it.
+            Great coffee, and a welcoming coffee stall, never come from pushing
+            one loud note to the front. They come from holding opposing forces
+            in proportion: heat and flow, weight and lightness, precision and
+            warmth.
+          </p>
+          <p>
+            Each element in the mark is a single principle, running straight
+            through the bean, the craft behind the counter, and the moment a cup
+            changes hands.
           </p>
         </div>
       </section>
@@ -162,38 +167,11 @@ export default function LogoPage() {
         </ol>
       </section>
 
-      {/* Two layers */}
-      <section className="lgSection">
-        <div className="sectionHeader">
-          <span className="homeSectionEyebrow">Two Ways to Read It</span>
-          <h2>In the Cup, and at the Counter</h2>
-        </div>
-        <div className="lgLayers">
-          <article className="lgLayer">
-            <h3>In the cup</h3>
-            <p>
-              Every drink depends on all four: the bean and where it was grown,
-              the water it is brewed with, the heat that roasts and extracts it,
-              and the aroma that reaches you first. When one falls out of step,
-              the whole cup falls out of balance.
-            </p>
-          </article>
-          <article className="lgLayer">
-            <h3>At the counter</h3>
-            <p>
-              The same four show up in the people who walk up. Some arrive in a
-              hurry, some want to talk, and some just want to stand still for a
-              minute. The coffee stall is set up to make room for all of them.
-            </p>
-          </article>
-        </div>
-      </section>
-
       {/* The four elements */}
       <section className="lgSection" aria-labelledby="lg-elements-heading">
         <div className="sectionHeader">
           <span className="homeSectionEyebrow">The Four Elements</span>
-          <h2 id="lg-elements-heading">What Each One Stands For</h2>
+          <h2 id="lg-elements-heading">One Principle, Running Through Everything</h2>
         </div>
 
         <div className="lgElements">
@@ -217,16 +195,12 @@ export default function LogoPage() {
               </ul>
 
               <div className="lgElementBody">
-                <div className="lgElementCol">
-                  <h4>In the cup</h4>
-                  {element.cup.map((para) => (
+                <div className="lgElementProse">
+                  {element.body.map((para) => (
                     <p key={para.slice(0, 24)}>{para}</p>
                   ))}
                 </div>
-                <div className="lgElementCol lgElementCounter">
-                  <h4>At the counter</h4>
-                  <p>{element.counter}</p>
-                </div>
+                <p className="lgElementBalance">{element.balance}</p>
               </div>
             </article>
           ))}
@@ -240,24 +214,25 @@ export default function LogoPage() {
             <ElementIcon name="sun" />
           </span>
           <span className="homeSectionEyebrow">The Centre</span>
-          <h2 id="lg-sun-heading">Common Ground</h2>
+          <h2 id="lg-sun-heading">The Sun, the Reconciler</h2>
           <p className="lgSunLead">
-            At the centre of the mark sits the sun. It belongs to none of the four
-            elements. It is the point they are arranged around, and the reason
-            they hold together.
+            Left on their own, these four forces pull against each other: heat
+            against flow, weight against lightness. The sun sits at the centre of
+            the mark as the reconciler, holding them in harmony without
+            flattening what makes each one distinct.
           </p>
           <p>
-            Everyone arrives at the counter from somewhere different: a different
-            background, a different pace, a different kind of day. Some are
-            rushing between meetings, some are slowing down for the weekend, and
-            some are there for the conversation as much as the coffee.
+            It is the exact point where a cup lands in balance: where sweetness,
+            brightness, body and aroma settle into one another and nothing
+            stands out more than it should.
           </p>
           <p>
-            The sun is Elemental Utopia itself: a welcoming common ground where
-            those different paces meet, ease off for a moment, and come back into
-            balance over a carefully made cup.
+            It is also what Elemental Utopia aims to be as a coffee stall:
+            welcoming common ground, where people arriving from every
+            background, mood and pace are met cleanly as they are, and walk away
+            feeling a little more centred.
           </p>
-          <p className="lgSunLine">Four elements in the cup. One counter where everyone meets.</p>
+          <p className="lgSunLine">Four forces, held in balance. One centre where they meet.</p>
         </div>
       </section>
 
