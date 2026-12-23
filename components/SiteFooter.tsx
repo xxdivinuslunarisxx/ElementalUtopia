@@ -1,6 +1,12 @@
 import Link from "next/link";
-import { CopyEmail } from "@/components/CopyEmail";
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/siteConfig";
+import {
+  CONTACT_EMAIL,
+  CONTACT_MAILTO,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+} from "@/lib/siteConfig";
 
 const footerLinks = [
   { href: "/menu", label: "Menu" },
@@ -12,7 +18,8 @@ const footerLinks = [
 ];
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
+  // Never show an earlier year than 2027 (the current trading year).
+  const year = Math.max(new Date().getFullYear(), 2027);
 
   return (
     <footer className="siteFooter">
@@ -30,7 +37,12 @@ export function SiteFooter() {
       </nav>
 
       <div className="footerContact">
-        <CopyEmail />
+        <a href={CONTACT_MAILTO} aria-label={`Email ${CONTACT_EMAIL}`}>
+          {CONTACT_EMAIL}
+        </a>
+        <a href={CONTACT_PHONE_TEL} aria-label={`Call ${CONTACT_PHONE_DISPLAY}`}>
+          {CONTACT_PHONE_DISPLAY}
+        </a>
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
           Instagram @{INSTAGRAM_HANDLE}
         </a>

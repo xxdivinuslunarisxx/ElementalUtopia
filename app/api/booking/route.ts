@@ -51,7 +51,8 @@ export async function POST(request: Request) {
         const phone = escapeHtml(body.phone || "Not provided");
         const location = escapeHtml(body.location || "Not provided");
         const guestCount = escapeHtml(body.guestCount || "Not provided");
-        const message = escapeHtml(body.message);
+        const eventDate = escapeHtml(body.eventDate || "Not provided");
+        const message = escapeHtml(body.message || "No extra notes");
 
 
 
@@ -137,6 +138,14 @@ export async function POST(request: Request) {
 
                         <td>
                             ${location}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Event date</strong>
+                        </td>
+                        <td>
+                            ${eventDate}
                         </td>
                     </tr>
 

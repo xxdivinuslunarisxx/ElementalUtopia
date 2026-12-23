@@ -62,7 +62,7 @@ export default function ServicesPage() {
 
             <p>
               Elemental Utopia can bring a mobile specialty coffee setup to
-              workplaces across West London, serving freshly prepared
+              workplaces across West London, serving carefully prepared
               espresso-based drinks for staff, visitors or clients.
             </p>
 
@@ -191,7 +191,7 @@ export default function ServicesPage() {
             <p>
               The setup is designed to move, adapt and operate in different
               environments, making it suitable for events and spaces that
-              don't have a permanent coffee bar.
+              don't have a permanent coffee setup.
             </p>
           </article>
 
