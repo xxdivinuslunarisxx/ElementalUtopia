@@ -59,21 +59,13 @@ function ElementIcon({ name }: { name: ElementKey | "sun" }) {
   );
 }
 
-const legend: { key: ElementKey | "sun"; name: string; position: string }[] = [
-  { key: "air", name: "Air", position: "Top" },
-  { key: "fire", name: "Fire", position: "Right" },
-  { key: "water", name: "Water", position: "Bottom" },
-  { key: "earth", name: "Earth", position: "Left" },
-  { key: "sun", name: "The Sun", position: "Centre" },
-];
-
 const elements: {
   key: ElementKey;
   name: string;
   theme: string;
   keywords: string[];
   body: string[];
-  balance: string;
+  balance?: string;
 }[] = [
   {
     key: "earth",
@@ -81,11 +73,9 @@ const elements: {
     theme: "Substance, origin and weight",
     keywords: ["Origin", "Soil", "Roasted bean", "Weight"],
     body: [
-      "Earth is substance, origin and weight. It begins in the soil and landscape that grew the coffee, and it stays present in the dense roasted bean, in the packed bed of ground coffee that holds its shape as water moves through it, and in the solid warmth of the cup in your hands.",
-      "That same steadiness is the calm, reliable footing of the coffee stall itself: somewhere to pause, set the day down for a moment, and stand on something solid.",
+      "It begins in the soil and landscape where the coffee is grown, and stays present in the dense roasted bean, the packed bed of ground coffee in the basket, and the solid warmth of the cup in your hands.",
+      "That same steadiness is what gives the coffee stall its footing — somewhere reliable to pause, set the day down for a minute, and get a cup built on real ingredients.",
     ],
-    balance:
-      "Without enough Earth, everything feels hollow and rushed; with too much, things grow heavy and stall. Held in balance, it is what makes a drink, and a pause in the middle of a busy day, feel real and grounding.",
   },
   {
     key: "water",
@@ -93,11 +83,9 @@ const elements: {
     theme: "Cohesion and flow",
     keywords: ["Extraction", "Flow", "Sweetness", "Connection"],
     body: [
-      "Water is cohesion and flow. It is the medium that draws flavour out of ground coffee and brings separate notes together into one cohesive, balanced drink. Water that is well balanced itself lets the sweetness come through cleanly rather than dulling it, so the cup tastes whole rather than flat or harsh.",
-      "It is the same quiet ease that lets people soften and connect across the counter, where a few unhurried words can be as welcome as the drink.",
+      "Water is the medium that draws flavour out of ground coffee and brings separate notes together into one cohesive, balanced cup. Well-balanced water lets sweetness come through cleanly instead of dulling it.",
+      "At the stall, it is that same easy flow across the counter — unhurried, welcoming, and never stiff.",
     ],
-    balance:
-      "Too much Water washes things thin; too little leaves everything sharp and unblended. In balance, it turns separate parts into something whole and comforting.",
   },
   {
     key: "fire",
@@ -105,23 +93,21 @@ const elements: {
     theme: "Heat and transformation",
     keywords: ["Roast", "Heat", "Pressure", "Transformation"],
     body: [
-      "Fire is heat and transformation. It is the force that roasts a raw green seed awake, turning something hard and grassy into something with sweetness and depth, and there would be nothing worth drawing out of the bean without it.",
-      "At the stall, brewing heat and pressure shaped through the shot drive water through the coffee to unlock that sweetness, bringing focused drive to the work behind the counter and a clean lift to the first sip.",
+      "Fire is what transforms a raw green coffee seed into a roasted bean with sweetness and character. Commodity coffee is routinely roasted darker and longer so every batch tastes the same; specialty roasting holds heat with far more care so the coffee still tastes of where it came from.",
+      "Behind the counter, brewing heat and pressure shaped through the shot carry that sweetness straight into the cup.",
     ],
     balance:
-      "Unchecked, Fire scorches and turns bitter; held back too far, it leaves things flat and unfinished. Directed with care, it is the spark that brings the whole experience to life.",
+      "Unchecked, Fire scorches and turns bitter; held back too far, it leaves a coffee flat and unfinished. Directed with care, it is what brings the whole cup to life.",
   },
   {
     key: "air",
     name: "Air",
-    theme: "Precision, aroma and dialogue",
-    keywords: ["Precision", "Recipe", "Aroma", "Conversation"],
+    theme: "Precision, aroma and craft",
+    keywords: ["Precision", "Dialling in", "Aroma", "Conversation"],
     body: [
-      "Air is precision, aroma and dialogue. It lives in the careful judgement behind every recipe, every ratio and every small adjustment made through the day, the decisions that keep each cup true to the one before it.",
-      "It is there too in the aroma rising off the cup, which carries so much of what we actually taste, and in the attentive conversation happening across the counter.",
+      "Air is precision — dialling in the grind, the recipe and the small adjustments through the day so every cup lands right by taste rather than guesswork.",
+      "It is there too in the aroma rising off the cup, which carries so much of what you actually taste, and in the easy conversation across the counter.",
     ],
-    balance:
-      "Too much Air without substance is just noise and theory; too little leaves the craft careless and dull. In balance, it keeps both the coffee and the exchange clear, perceptive and alive.",
   },
 ];
 
@@ -152,19 +138,6 @@ export default function LogoPage() {
             changes hands.
           </p>
         </div>
-      </section>
-
-      {/* Legend */}
-      <section className="lgLegendWrap" aria-label="Where each element sits in the logo">
-        <ol className="lgLegend">
-          {legend.map((item) => (
-            <li key={item.key} className={`lgLegendItem lg-${item.key}`}>
-              <ElementIcon name={item.key} />
-              <span className="lgLegendName">{item.name}</span>
-              <span className="lgLegendPos">{item.position}</span>
-            </li>
-          ))}
-        </ol>
       </section>
 
       {/* The four elements */}
@@ -200,7 +173,9 @@ export default function LogoPage() {
                     <p key={para.slice(0, 24)}>{para}</p>
                   ))}
                 </div>
-                <p className="lgElementBalance">{element.balance}</p>
+                {element.balance && (
+                  <p className="lgElementBalance">{element.balance}</p>
+                )}
               </div>
             </article>
           ))}
@@ -214,25 +189,20 @@ export default function LogoPage() {
             <ElementIcon name="sun" />
           </span>
           <span className="homeSectionEyebrow">The Centre</span>
-          <h2 id="lg-sun-heading">The Sun, the Reconciler</h2>
+          <h2 id="lg-sun-heading">The Sun</h2>
           <p className="lgSunLead">
-            Left on their own, these four forces pull against each other: heat
-            against flow, weight against lightness. The sun sits at the centre of
-            the mark as the reconciler, holding them in harmony without
-            flattening what makes each one distinct.
+            Left on their own, these four elements pull in different directions
+            — heat against flow, weight against lightness. The sun sits at the
+            centre of the mark as the point where they meet and balance out,
+            without any one overpowering the rest.
           </p>
           <p>
-            It is the exact point where a cup lands in balance: where sweetness,
-            brightness, body and aroma settle into one another and nothing
-            stands out more than it should.
+            In the cup, it is where sweetness, brightness, body and aroma settle
+            into one another and nothing stands out more than it should. At the
+            stall, it is welcoming common ground — a place where people from
+            every background, mood and pace are met as they are, and walk away
+            with a great cup and a better moment in their day.
           </p>
-          <p>
-            It is also what Elemental Utopia aims to be as a coffee stall:
-            welcoming common ground, where people arriving from every
-            background, mood and pace are met cleanly as they are, and walk away
-            feeling a little more centred.
-          </p>
-          <p className="lgSunLine">Four forces, held in balance. One centre where they meet.</p>
         </div>
       </section>
 
