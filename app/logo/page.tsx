@@ -125,11 +125,10 @@ export default function LogoPage() {
             warmth.
           </p>
           <p>
-            I built the mark this way because I wanted Elemental Utopia to hold
-            two things that rarely live in the same place: serious specialty
-            craft and an unpretentious, everyone&apos;s-welcome stall. Each
-            element runs straight through the coffee, the work behind the
-            counter, and the moment a cup changes hands.
+            I&apos;ve always been drawn to the classical idea of the four
+            elements — not as decoration, but as a practical way of thinking
+            about craft, balance and people. Building Elemental Utopia around
+            that philosophy felt completely natural.
           </p>
         </div>
       </section>
