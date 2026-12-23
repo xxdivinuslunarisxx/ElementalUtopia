@@ -396,7 +396,9 @@ export async function POST(request: Request) {
 
                         If you'd like to talk anything through by phone now that
                         your details are in, you can reach me on
-                        <a href="tel:+447572474448" style="color:#214d32;">07572 474448</a>.
+                        <a href="tel:+447572474448" style="color:#214d32;">07572 474448</a>
+                        — please just say you're calling regarding Elemental Utopia
+                        or that you sent an email through earlier.
 
                     </p>
 

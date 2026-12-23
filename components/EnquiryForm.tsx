@@ -99,7 +99,9 @@ export function EnquiryForm() {
         <p>
           Prefer to talk it through? Now that your details are in my inbox, feel
           free to call me on{" "}
-          <a href={CONTACT_PHONE_TEL}>{CONTACT_PHONE_DISPLAY}</a>.
+          <a href={CONTACT_PHONE_TEL}>{CONTACT_PHONE_DISPLAY}</a> — please just
+          mention that you&apos;re calling regarding Elemental Utopia or that
+          you sent an email through earlier.
         </p>
         <button
           type="button"
