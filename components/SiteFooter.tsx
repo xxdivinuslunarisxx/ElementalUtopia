@@ -2,8 +2,6 @@ import Link from "next/link";
 import {
   CONTACT_EMAIL,
   CONTACT_MAILTO,
-  CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_TEL,
   INSTAGRAM_HANDLE,
   INSTAGRAM_URL,
 } from "@/lib/siteConfig";
@@ -11,9 +9,9 @@ import {
 const footerLinks = [
   { href: "/menu", label: "Menu" },
   { href: "/services", label: "Services" },
+  { href: "/logo", label: "Our Logo" },
+  { href: "/about", label: "Story" },
   { href: "/booking", label: "Book" },
-  { href: "/experiments", label: "Coffee Lab" },
-  { href: "/species", label: "Coffee Species" },
   { href: "/connect", label: "Connect" },
 ];
 
@@ -25,7 +23,7 @@ export function SiteFooter() {
     <footer className="siteFooter">
       <div className="footerBrand">
         <p>Elemental Utopia</p>
-        <p>Specialty coffee driven by science and flavour exploration.</p>
+        <p>Specialty coffee stall for workplaces, events and communities across West London.</p>
       </div>
 
       <nav className="footerLinks" aria-label="Footer">
@@ -39,9 +37,6 @@ export function SiteFooter() {
       <div className="footerContact">
         <a href={CONTACT_MAILTO} aria-label={`Email ${CONTACT_EMAIL}`}>
           {CONTACT_EMAIL}
-        </a>
-        <a href={CONTACT_PHONE_TEL} aria-label={`Call ${CONTACT_PHONE_DISPLAY}`}>
-          {CONTACT_PHONE_DISPLAY}
         </a>
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
           Instagram @{INSTAGRAM_HANDLE}
