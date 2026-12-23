@@ -3819,3 +3819,458 @@ html.dark .logoImageLight { display: none; }
 }
 
 /* #endregion */
+
+
+/* #region LOGO PAGE (lg) */
+
+.lgPage {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 72px) 0 clamp(60px, 8vw, 100px);
+}
+
+.lg-earth { --el: var(--element-clay); }
+.lg-water { --el: var(--accent-blue); }
+.lg-fire  { --el: var(--accent-red); }
+.lg-air   { --el: #d9a400; }
+.lg-sun   { --el: #e0a21b; }
+
+.lgIcon {
+  width: 100%;
+  height: 100%;
+  color: var(--el, var(--text));
+}
+
+/* Hero */
+.lgHero {
+  display: grid;
+  grid-template-columns: minmax(200px, 340px) 1fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+
+.lgHeroMark {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.lgHeroMark::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,162,27,0.28), transparent 70%);
+  filter: blur(18px);
+}
+
+.lgHeroLogo {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+}
+
+.lgHeroText h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.2rem);
+  line-height: 1.02;
+}
+
+.lgHeroText p {
+  margin-top: 1rem;
+  max-width: 600px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.lgHeroText .lgLead {
+  margin-top: 1.4rem;
+  color: var(--text);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Legend */
+.lgLegendWrap {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+.lgLegend {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+}
+
+.lgLegendItem {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: .8rem;
+  align-items: center;
+  padding: 18px 20px;
+  border-left: 1px solid var(--border);
+}
+
+.lgLegendItem:first-child {
+  border-left: none;
+}
+
+.lgLegendItem .lgIcon {
+  grid-row: 1 / 3;
+  width: 30px;
+  height: 30px;
+}
+
+.lgLegendName {
+  font-weight: 800;
+}
+
+.lgLegendPos {
+  color: var(--muted);
+  font-size: var(--fs-80);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+/* Sections */
+.lgSection {
+  margin-top: clamp(64px, 9vw, 110px);
+}
+
+.lgSection .sectionHeader h2,
+.lgSun h2,
+.lgCta h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1.1;
+}
+
+.lgLayers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.lgLayer {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(22px, 3vw, 32px);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  box-shadow: var(--shadow);
+}
+
+.lgLayer h3 {
+  font-size: var(--fs-115);
+}
+
+.lgLayer p {
+  margin-top: .8rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* Elements */
+.lgElements {
+  display: grid;
+  gap: 22px;
+}
+
+.lgElement {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(24px, 3.4vw, 40px);
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--el) 12%, transparent), transparent 55%),
+    color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.lgElement::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--el);
+}
+
+.lgElementHead {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.lgElementBadge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 14px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--el) 45%, transparent);
+  background: color-mix(in srgb, var(--el) 10%, transparent);
+}
+
+.lgElementIndex {
+  color: var(--muted);
+  font-size: var(--fs-80);
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.lgElementHead h3 {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  line-height: 1.05;
+}
+
+.lgElementTheme {
+  margin-top: .2rem;
+  color: var(--el);
+  font-weight: 700;
+}
+
+.lgKeywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lgKeywords li {
+  padding: .3rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: var(--fs-85);
+  font-weight: 600;
+}
+
+.lgElementBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 48px);
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.lgElementCol h4 {
+  margin-bottom: .6rem;
+  color: var(--muted);
+  font-size: var(--fs-80);
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.lgElementCol p {
+  line-height: 1.75;
+}
+
+.lgElementCol p + p {
+  margin-top: .8rem;
+}
+
+.lgElementCounter {
+  padding-left: clamp(20px, 4vw, 48px);
+  border-left: 1px solid var(--border);
+}
+
+/* Sun */
+.lgSun {
+  position: relative;
+  margin-top: clamp(64px, 9vw, 110px);
+  border-radius: 28px;
+  padding: clamp(44px, 7vw, 88px) clamp(22px, 6vw, 80px);
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgba(224,162,27,0.32), transparent 70%),
+    radial-gradient(50% 60% at 50% 110%, rgba(135,11,48,0.35), transparent 70%),
+    #120f0b;
+  color: #f6efe3;
+  text-align: center;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.lgSunInner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.lgSunIcon {
+  --el: #e0a21b;
+  display: inline-grid;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 1.2rem;
+  padding: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(224,162,27,0.5);
+  background: rgba(224,162,27,0.1);
+}
+
+.lgSun .homeSectionEyebrow {
+  display: block;
+  color: #e0a21b;
+}
+
+.lgSun h2 {
+  color: #fff;
+}
+
+.lgSun p {
+  margin-top: 1.1rem;
+  color: rgba(246,239,227,0.82);
+  line-height: 1.8;
+}
+
+.lgSun .lgSunLead {
+  margin-top: 1.4rem;
+  color: #fff;
+  font-size: clamp(1.1rem, 1.6vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.lgSun .lgSunLine {
+  display: inline-block;
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(224,162,27,0.4);
+  color: #e0a21b;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+/* Closing CTA */
+.lgCta {
+  margin-top: clamp(56px, 8vw, 96px);
+  text-align: center;
+}
+
+.lgCta p {
+  margin-top: .8rem;
+  color: var(--muted);
+}
+
+.lgCtaButtons {
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .lgLegend {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lgLegendItem:nth-child(4) {
+    border-left: none;
+  }
+
+  .lgLegendItem:nth-child(n + 4) {
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 800px) {
+  .lgHero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .lgHeroLogo {
+    max-width: 240px;
+  }
+
+  .lgHeroText p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .lgLayers,
+  .lgElementBody {
+    grid-template-columns: 1fr;
+  }
+
+  .lgElementCounter {
+    padding-left: 0;
+    padding-top: 1.4rem;
+    border-left: none;
+    border-top: 1px dashed var(--border);
+  }
+}
+
+@media (max-width: 560px) {
+  .lgLegend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lgLegendItem:nth-child(n) {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .lgLegendItem:nth-child(even) {
+    border-left: 1px solid var(--border);
+  }
+
+  .lgLegendItem:nth-child(-n + 2) {
+    border-top: none;
+  }
+
+  .lgLegendItem:last-child {
+    grid-column: 1 / -1;
+    border-left: none;
+  }
+}
+
+/* Menu: loose-leaf teas */
+@media (min-width: 801px) {
+  .menuColumns .menuPanel {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .menuColumns .menuPanel:nth-child(2) {
+    flex-grow: 1.5;
+  }
+}
+
+.teaList {
+  display: grid;
+  gap: 18px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teaList li {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+
+.teaList strong {
+  display: block;
+  color: var(--text);
+  font-weight: 750;
+}
+
+.teaList span {
+  display: block;
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: var(--fs-90);
+  line-height: 1.55;
+}
+
+/* #endregion */

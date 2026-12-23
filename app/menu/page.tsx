@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 /* =====================================================================
    MENU: edit the drinks offered here.
    ===================================================================== */
-const MENU: { hot: MenuItem[]; iced: MenuItem[] } = {
+const MENU: { hot: MenuItem[]; teas: TeaItem[] } = {
   hot: [
     { name: "Espresso" },
     { name: "Flat White" },
@@ -11,19 +11,28 @@ const MENU: { hot: MenuItem[]; iced: MenuItem[] } = {
     { name: "Cappuccino" },
     { name: "Americano" },
   ],
-  iced: [
-    { name: "Iced Latte" },
-    { name: "Iced Americano" },
+  // Bird & Blend loose-leaf teas (ingredients as listed by Bird & Blend).
+  teas: [
+    {
+      name: "Great British Cuppa",
+      ingredients: "Kenyan black tea, Indian Assam black tea.",
+    },
+    {
+      name: "Strawberry Lemonade",
+      ingredients:
+        "Apple pieces (32%), elderberries (32%), hibiscus flowers, blackberry leaves, rosehip, lemon peels (3%), orange peels (1%), sunflower petals, strawberry pieces (1%), natural flavouring, lime pieces (0.5%), flavour.",
+    },
   ],
 };
 
 type MenuItem = { name: string };
+type TeaItem = { name: string; ingredients: string };
 
 export const metadata: Metadata = {
   title: "Coffee Menu",
 
   description:
-    "Explore the specialty coffee menu served at Elemental Utopia pop-ups, including espresso, milk drinks and seasonal offerings.",
+    "Explore the specialty coffee menu served at Elemental Utopia pop-ups, including espresso, milk drinks and loose-leaf teas.",
 
   alternates: {
     canonical: "https://elementalutopia.com/menu",
@@ -60,12 +69,12 @@ export default function MenuPage() {
         <div>
           <h1>Menu</h1>
           <p>
-            Coffee drinks made with specialty espresso.
+            Specialty espresso-based drinks and loose-leaf teas.
           </p>
         </div>
       </section>
 
-      <section className="menuColumns" aria-label="Coffee drinks">
+      <section className="menuColumns" aria-label="Drinks">
         <div className="menuPanel">
           <h2>Hot</h2>
           <ul className="priceList">
@@ -75,13 +84,19 @@ export default function MenuPage() {
           </ul>
         </div>
         <div className="menuPanel">
-          <h2>Iced</h2>
-          <ul className="priceList">
-            {MENU.iced.map((drink) => (
-              <li key={drink.name}>{drink.name}</li>
+          <h2>Loose-Leaf Teas</h2>
+          <ul className="teaList">
+            {MENU.teas.map((tea) => (
+              <li key={tea.name}>
+                <strong>{tea.name}</strong>
+                <span>{tea.ingredients}</span>
+              </li>
             ))}
           </ul>
-          <p className="smallNote">Iced drinks available when ice supply permits.</p>
+          <p className="smallNote">
+            Teas by Bird &amp; Blend. Packed in an environment that handles nuts,
+            so they may contain traces of nuts.
+          </p>
         </div>
         <div className="menuPanel">
           <h2>Milk Options</h2>
