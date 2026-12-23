@@ -65,7 +65,6 @@ const elements: {
   theme: string;
   keywords: string[];
   body: string[];
-  balance?: string;
 }[] = [
   {
     key: "earth",
@@ -96,8 +95,6 @@ const elements: {
       "Fire is what transforms a raw green coffee seed into a roasted bean with sweetness and character. Commodity coffee is routinely roasted darker and longer so every batch tastes the same; specialty roasting holds heat with far more care so the coffee still tastes of where it came from.",
       "Behind the counter, brewing heat and pressure shaped through the shot carry that sweetness straight into the cup.",
     ],
-    balance:
-      "Unchecked, Fire scorches and turns bitter; held back too far, it leaves a coffee flat and unfinished. Directed with care, it is what brings the whole cup to life.",
   },
   {
     key: "air",
@@ -173,9 +170,6 @@ export default function LogoPage() {
                     <p key={para.slice(0, 24)}>{para}</p>
                   ))}
                 </div>
-                {element.balance && (
-                  <p className="lgElementBalance">{element.balance}</p>
-                )}
               </div>
             </article>
           ))}
