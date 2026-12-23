@@ -63,14 +63,12 @@ const elements: {
   key: ElementKey;
   name: string;
   theme: string;
-  keywords: string[];
   body: string[];
 }[] = [
   {
     key: "earth",
     name: "Earth",
     theme: "Substance, origin and weight",
-    keywords: ["Origin", "Soil", "Roasted bean", "Weight"],
     body: [
       "It begins in the soil and landscape where the coffee is grown, and stays present in the dense roasted bean, the packed bed of ground coffee in the basket, and the solid warmth of the cup in your hands.",
       "That same steadiness is what gives the coffee stall its footing — somewhere reliable to pause, set the day down for a minute, and get a cup built on real ingredients.",
@@ -80,9 +78,8 @@ const elements: {
     key: "water",
     name: "Water",
     theme: "Cohesion and flow",
-    keywords: ["Extraction", "Flow", "Sweetness", "Connection"],
     body: [
-      "Water is the medium that draws flavour out of ground coffee and brings separate notes together into one cohesive, balanced cup. Well-balanced water lets sweetness come through cleanly instead of dulling it.",
+      "Water is the medium that draws flavour out of ground coffee and brings separate notes together into one cohesive, balanced cup. Good, well-treated water lets sweetness come through cleanly instead of dulling it.",
       "At the stall, it is that same easy flow across the counter — unhurried, welcoming, and never stiff.",
     ],
   },
@@ -90,17 +87,15 @@ const elements: {
     key: "fire",
     name: "Fire",
     theme: "Heat and transformation",
-    keywords: ["Roast", "Heat", "Pressure", "Transformation"],
     body: [
       "Fire is what transforms a raw green coffee seed into a roasted bean with sweetness and character. Commodity coffee is routinely roasted darker and longer so every batch tastes the same; specialty roasting holds heat with far more care so the coffee still tastes of where it came from.",
-      "Behind the counter, brewing heat and pressure shaped through the shot carry that sweetness straight into the cup.",
+      "Behind the counter, brewing heat and pressure carry that sweetness straight into the cup.",
     ],
   },
   {
     key: "air",
     name: "Air",
     theme: "Precision, aroma and craft",
-    keywords: ["Precision", "Dialling in", "Aroma", "Conversation"],
     body: [
       "Air is precision — dialling in the grind, the recipe and the small adjustments through the day so every cup lands right by taste rather than guesswork.",
       "It is there too in the aroma rising off the cup, which carries so much of what you actually taste, and in the easy conversation across the counter.",
@@ -130,9 +125,11 @@ export default function LogoPage() {
             warmth.
           </p>
           <p>
-            Each element in the mark is a single principle, running straight
-            through the bean, the craft behind the counter, and the moment a cup
-            changes hands.
+            I built the mark this way because I wanted Elemental Utopia to hold
+            two things that rarely live in the same place: serious specialty
+            craft and an unpretentious, everyone&apos;s-welcome stall. Each
+            element runs straight through the coffee, the work behind the
+            counter, and the moment a cup changes hands.
           </p>
         </div>
       </section>
@@ -157,12 +154,6 @@ export default function LogoPage() {
                   <p className="lgElementTheme">{element.theme}</p>
                 </div>
               </header>
-
-              <ul className="lgKeywords" aria-label={`${element.name} keywords`}>
-                {element.keywords.map((word) => (
-                  <li key={word}>{word}</li>
-                ))}
-              </ul>
 
               <div className="lgElementBody">
                 <div className="lgElementProse">
