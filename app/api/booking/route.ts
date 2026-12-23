@@ -394,8 +394,17 @@ export async function POST(request: Request) {
                         line-height:1.6;
                     ">
 
-                        We're looking forward to helping bring great coffee
-                        to your event.
+                        If you'd like to talk anything through by phone now that
+                        your details are in, you can reach me on
+                        <a href="tel:+447572474448" style="color:#214d32;">07572 474448</a>.
+
+                    </p>
+
+                    <p style="
+                        line-height:1.6;
+                    ">
+
+                        Looking forward to bringing Elemental Utopia to your event.
 
                     </p>
 

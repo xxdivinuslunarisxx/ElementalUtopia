@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CONTACT_EMAIL } from "@/lib/siteConfig";
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from "@/lib/siteConfig";
 
 type EnquiryData = {
   name: string;
@@ -94,7 +94,12 @@ export function EnquiryForm() {
         <h3>Enquiry sent</h3>
         <p>
           Thank you for getting in touch. A copy has been sent to your inbox,
-          and I'll come back to you with availability and a tailored quote.
+          and I&apos;ll come back to you with availability and a tailored quote.
+        </p>
+        <p>
+          Prefer to talk it through? Now that your details are in my inbox, feel
+          free to call me on{" "}
+          <a href={CONTACT_PHONE_TEL}>{CONTACT_PHONE_DISPLAY}</a>.
         </p>
         <button
           type="button"

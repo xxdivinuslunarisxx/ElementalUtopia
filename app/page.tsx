@@ -439,17 +439,9 @@ export default function Home() {
             </h2>
             <p>
               Taking bookings from late January / February 2027 onwards.
-              Send the form, or get in touch directly, whichever is easiest.
+              Send your event details through the form and I&apos;ll come back
+              to you with availability and a tailored quote.
             </p>
-
-            <div className="enquireDirect">
-              <a className="button buttonPrimary" href={CONTACT_MAILTO}>
-                Email {CONTACT_EMAIL}
-              </a>
-              <a className="button buttonSecondary" href={CONTACT_PHONE_TEL}>
-                Call {CONTACT_PHONE_DISPLAY}
-              </a>
-            </div>
 
             <p className="enquireNote">
               Pricing on request. Every quote is tailored to your event.
