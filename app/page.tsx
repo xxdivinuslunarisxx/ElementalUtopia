@@ -2,6 +2,16 @@ import Link from "next/link";
 import { LogoMark } from "@/components/LogoMark";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { EnquiryForm } from "@/components/EnquiryForm";
+import {
+  BOOKING_AVAILABILITY,
+  CONTACT_EMAIL,
+  CONTACT_MAILTO,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+} from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: { absolute: "Mobile Specialty Coffee Pop-Ups in West London | Elemental Utopia" },
@@ -38,6 +48,50 @@ const focusAreas = [
   }
 ];
 
+const galleryPhotos = [
+  {
+    src: "/images/gallery/stall-market-front.jpg",
+    alt: "The Elemental Utopia coffee stall set up with lights, menu board and marble-effect counter",
+    caption: "The stall, set up and ready to serve",
+    width: 1217,
+    height: 1600,
+    className: "galleryTall",
+  },
+  {
+    src: "/images/gallery/latte-art-leaf.jpg",
+    alt: "A clean leaf latte art pour in a compostable cup",
+    caption: "Latte art in a compostable cup",
+    width: 1586,
+    height: 1600,
+    className: "galleryTall",
+  },
+];
+
+const bookingInfo = [
+  {
+    title: "Fully battery powered",
+    body: "The coffee stall runs on its own battery and has a compact footprint, so it fits into most indoor and outdoor spaces. A standard socket nearby is welcome as a backup.",
+  },
+  {
+    title: "The menu",
+    body: "Specialty espresso-based drinks and loose-leaf teas, with oat milk available for every drink.",
+  },
+  {
+    title: "Where",
+    body: "Based in West London, covering Brentford and the surrounding areas. Happy to travel further for the right event.",
+  },
+  {
+    title: "Hire options",
+    body: "A call-out where guests pay as they go, or pre-paid private hire where your guests' drinks are covered. Pricing on request.",
+  },
+];
+
+const bookingSteps = [
+  { title: "Send an enquiry", body: "Share your date, location and rough guest numbers." },
+  { title: "Get a tailored quote", body: "I'll confirm availability and send a clear quote for your event." },
+  { title: "Confirm your date", body: "Once agreed, your date is reserved and I'll arrive, set up and pack down." },
+];
+
 export default function Home() {
   return (
     <div>
@@ -59,13 +113,17 @@ export default function Home() {
               combining coffee science, careful extraction and genuinely
               great-tasting coffee.
             </p>
+            <p className="heroAvailability">
+              <span className="availabilityDot" aria-hidden="true" />
+              {BOOKING_AVAILABILITY}
+            </p>
             <div className="buttonRow">
-              <Link
+              <a
                 className="button buttonPrimary"
-                href="/booking"
+                href="#enquire"
               >
-                Enquire About a Booking 
-              </Link>
+                Book the Stall
+              </a>
               <Link
                 className="button buttonSecondary"
                 href="/menu"
@@ -89,10 +147,10 @@ export default function Home() {
 
         <article className="homeFounder">
           <Image
-              src="/images/Test trading/Behind stall.jpg"
-              alt="Behind the Elemental Utopia coffee stall"
-              width={1200}
-              height={800}
+              src="/images/gallery/founder-stall-jane.jpg"
+              alt="Jane behind the counter of the Elemental Utopia coffee stall under its branded gazebo"
+              width={912}
+              height={1168}
           />
 
           <div className="homeFounderText">
@@ -120,6 +178,46 @@ export default function Home() {
         </article>
       </section>
 
+
+
+      {/* Stall & latte art gallery */}
+      <section className="homeSection" aria-labelledby="gallery-heading">
+        <div className="contentBand">
+          <div className="sectionHeader">
+            <span className="homeSectionEyebrow">
+              The Stall
+            </span>
+            <h2 id="gallery-heading">
+              A Look Behind the Counter
+            </h2>
+            <p>
+              The Elemental Utopia coffee stall at recent markets and pop-ups.
+            </p>
+          </div>
+
+          <div className="stallGallery">
+            {galleryPhotos.map((photo) => (
+              <figure className={`stallGalleryItem ${photo.className}`} key={photo.src}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(max-width: 800px) 100vw, 50vw"
+                />
+                <figcaption>{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <p className="stallGalleryMore">
+            More from the stall on Instagram:{" "}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+              @{INSTAGRAM_HANDLE}
+            </a>
+          </p>
+        </div>
+      </section>
 
       {/* Upcoming Event */}
       <section className="homeSection">
@@ -288,6 +386,69 @@ export default function Home() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* How booking works */}
+      <section className="homeSection" aria-labelledby="booking-info-heading">
+        <div className="contentBand">
+          <div className="sectionHeader">
+            <span className="homeSectionEyebrow">
+              Booking Info
+            </span>
+            <h2 id="booking-info-heading">
+              How Booking Works
+            </h2>
+            <p>
+              {BOOKING_AVAILABILITY}.
+            </p>
+          </div>
+
+          <div className="bookingInfoGrid">
+            {bookingInfo.map((item) => (
+              <article className="bookingInfoCard" key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
+            ))}
+          </div>
+
+          <ol className="bookingStepList">
+            {bookingSteps.map((step, index) => (
+              <li key={step.title}>
+                <span className="bookingStepNumber" aria-hidden="true">{index + 1}</span>
+                <div>
+                  <strong>{step.title}</strong>
+                  <p>{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Enquiry */}
+      <section className="homeSection enquireSection" id="enquire" aria-labelledby="enquire-heading">
+        <div className="contentBand enquireBand">
+          <div className="enquireIntro">
+            <span className="homeSectionEyebrow">
+              Enquire to Book
+            </span>
+            <h2 id="enquire-heading">
+              Bring the Coffee Stall to Your Event
+            </h2>
+            <p>
+              Taking bookings from late January / February 2027 onwards.
+              Send your event details through the form and I&apos;ll come back
+              to you with availability and a tailored quote.
+            </p>
+
+            <p className="enquireNote">
+              Pricing on request. Every quote is tailored to your event.
+            </p>
+          </div>
+
+          <EnquiryForm />
         </div>
       </section>
     </div>

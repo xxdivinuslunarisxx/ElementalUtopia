@@ -51,7 +51,8 @@ export async function POST(request: Request) {
         const phone = escapeHtml(body.phone || "Not provided");
         const location = escapeHtml(body.location || "Not provided");
         const guestCount = escapeHtml(body.guestCount || "Not provided");
-        const message = escapeHtml(body.message);
+        const eventDate = escapeHtml(body.eventDate || "Not provided");
+        const message = escapeHtml(body.message || "No extra notes");
 
 
 
@@ -137,6 +138,14 @@ export async function POST(request: Request) {
 
                         <td>
                             ${location}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Event date</strong>
+                        </td>
+                        <td>
+                            ${eventDate}
                         </td>
                     </tr>
 
@@ -385,8 +394,19 @@ export async function POST(request: Request) {
                         line-height:1.6;
                     ">
 
-                        We're looking forward to helping bring great coffee
-                        to your event.
+                        If you'd like to talk anything through by phone now that
+                        your details are in, you can reach me on
+                        <a href="tel:+447572474448" style="color:#214d32;">07572 474448</a>
+                        — please just say you're calling regarding Elemental Utopia
+                        or that you sent an email through earlier.
+
+                    </p>
+
+                    <p style="
+                        line-height:1.6;
+                    ">
+
+                        Looking forward to bringing Elemental Utopia to your event.
 
                     </p>
 

@@ -1,57 +1,48 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 /* =====================================================================
    MENU: edit the drinks offered here.
    ===================================================================== */
-const MENU: { hot: MenuItem[]; iced: MenuItem[] } = {
-  hot: [
+const MENU: { coffee: MenuItem[]; teas: TeaItem[] } = {
+  coffee: [
     { name: "Espresso" },
     { name: "Flat White" },
     { name: "Latte" },
     { name: "Cappuccino" },
     { name: "Americano" },
   ],
-  iced: [
-    { name: "Iced Latte" },
-    { name: "Iced Americano" },
+  // Bird & Blend loose-leaf teas (full ingredients as listed by Bird & Blend).
+  teas: [
+    {
+      name: "Great British Cuppa",
+      description:
+        "A full-bodied, malty blend of Kenyan and Indian Assam black teas.",
+      ingredients: "Kenyan black tea, Indian Assam black tea.",
+    },
+    {
+      name: "Strawberry Lemonade",
+      description:
+        "A bright, caffeine-free fruit infusion of berry, hibiscus and citrus peel.",
+      ingredients:
+        "Apple pieces (32%), elderberries (32%), hibiscus flowers, blackberry leaves, rosehip, lemon peels (3%), orange peels (1%), sunflower petals, strawberry pieces (1%), natural flavouring, lime pieces (0.5%), flavour.",
+    },
   ],
 };
 
 type MenuItem = { name: string };
+type TeaItem = { name: string; description: string; ingredients: string };
 
 export const metadata: Metadata = {
   title: "Coffee Menu",
 
   description:
-    "Explore the specialty coffee menu served at Elemental Utopia pop-ups, including espresso, milk drinks and seasonal offerings.",
+    "Explore the specialty espresso drinks and Bird & Blend loose-leaf teas served at the Elemental Utopia coffee stall.",
 
   alternates: {
     canonical: "https://elementalutopia.com/menu",
   },
 };
-
-const prepNotes = [
-  {
-    title: "Espresso",
-    body: "A concentrated shot of coffee brewed under pressure."
-  },
-  {
-    title: "Flat White",
-    body: "Espresso with steamed milk and thin foam, using less milk than a latte."
-  },
-  {
-    title: "Latte",
-    body: "Espresso with steamed milk and light foam."
-  },
-  {
-    title: "Cappuccino",
-    body: "Espresso with steamed milk and thick foam on top."
-  },
-  {
-    title: "Americano",
-    body: "Hot water topped with espresso."
-  }
-];
 
 export default function MenuPage() {
   return (
@@ -60,58 +51,72 @@ export default function MenuPage() {
         <div>
           <h1>Menu</h1>
           <p>
-            Coffee drinks made with specialty espresso.
+            Specialty espresso drinks and Bird &amp; Blend loose-leaf teas,
+            dialled in through the day for sweetness, clarity and balance.
           </p>
         </div>
       </section>
 
-      <section className="menuColumns" aria-label="Coffee drinks">
+      <section className="menuColumns" aria-label="Drinks">
         <div className="menuPanel">
-          <h2>Hot</h2>
+          <h2>Coffee</h2>
           <ul className="priceList">
-            {MENU.hot.map((drink) => (
+            {MENU.coffee.map((drink) => (
               <li key={drink.name}>{drink.name}</li>
             ))}
           </ul>
         </div>
+
         <div className="menuPanel">
-          <h2>Iced</h2>
-          <ul className="priceList">
-            {MENU.iced.map((drink) => (
-              <li key={drink.name}>{drink.name}</li>
+          <h2>Loose-Leaf Teas</h2>
+          <ul className="teaList">
+            {MENU.teas.map((tea) => (
+              <li key={tea.name}>
+                <strong>{tea.name}</strong>
+                <span>{tea.description}</span>
+              </li>
             ))}
           </ul>
-          <p className="smallNote">Iced drinks available when ice supply permits.</p>
+          <details className="smallNote" style={{ marginTop: "1rem" }}>
+            <summary style={{ cursor: "pointer", fontWeight: 600 }}>
+              Full tea ingredients &amp; allergens
+            </summary>
+            <div style={{ marginTop: "0.6rem", display: "grid", gap: "0.5rem" }}>
+              {MENU.teas.map((tea) => (
+                <p key={tea.name} style={{ margin: 0 }}>
+                  <strong>{tea.name}:</strong> {tea.ingredients}
+                </p>
+              ))}
+              <p style={{ margin: 0 }}>
+                Teas by Bird &amp; Blend. Packed in an environment that handles
+                nuts, so they may contain traces of nuts.
+              </p>
+            </div>
+          </details>
         </div>
+
         <div className="menuPanel">
-          <h2>Milk Options</h2>
+          <h2>Milk &amp; Allergens</h2>
           <ul className="plainList">
-            <li>Oat</li>
-            <li>Semi-skimmed</li>
+            <li>Semi-skimmed milk</li>
+            <li>Oat milk</li>
           </ul>
           <p className="smallNote">
-            All milk-based drinks contain dairy. Oat milk is available, but due
-            to shared equipment we cannot guarantee oat milk drinks are
-            completely dairy-free.
+            All dairy-milk drinks contain dairy. Because we use shared
+            equipment, we cannot guarantee oat milk drinks are completely
+            dairy-free.
           </p>
         </div>
       </section>
 
       <section className="contentBand">
         <div className="sectionHeader">
-          <h2>Drink Preparation</h2>
+          <h2>Events</h2>
           <p>
-            Espresso is the heart of every drink, so the coffee is dialled in
-            throughout the day for balance, sweetness, and clarity.
+            Booking the coffee stall for an event? We can tailor the menu to
+            suit your guests — just mention what you have in mind in the{" "}
+            <Link href="/#enquire">enquiry form</Link>.
           </p>
-        </div>
-        <div className="definitionList">
-          {prepNotes.map((note) => (
-            <article key={note.title}>
-              <h3>{note.title}</h3>
-              <p>{note.body}</p>
-            </article>
-          ))}
         </div>
       </section>
     </div>

@@ -1,24 +1,29 @@
 import Link from "next/link";
-import { CopyEmail } from "@/components/CopyEmail";
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/siteConfig";
+import {
+  CONTACT_EMAIL,
+  CONTACT_MAILTO,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+} from "@/lib/siteConfig";
 
 const footerLinks = [
   { href: "/menu", label: "Menu" },
   { href: "/services", label: "Services" },
+  { href: "/logo", label: "Our Logo" },
+  { href: "/about", label: "Story" },
   { href: "/booking", label: "Book" },
-  { href: "/experiments", label: "Coffee Lab" },
-  { href: "/species", label: "Coffee Species" },
   { href: "/connect", label: "Connect" },
 ];
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
+  // Never show an earlier year than 2027 (the current trading year).
+  const year = Math.max(new Date().getFullYear(), 2027);
 
   return (
     <footer className="siteFooter">
       <div className="footerBrand">
         <p>Elemental Utopia</p>
-        <p>Specialty coffee driven by science and flavour exploration.</p>
+        <p>Specialty coffee stall for workplaces, events and communities across West London.</p>
       </div>
 
       <nav className="footerLinks" aria-label="Footer">
@@ -30,7 +35,9 @@ export function SiteFooter() {
       </nav>
 
       <div className="footerContact">
-        <CopyEmail />
+        <a href={CONTACT_MAILTO} aria-label={`Email ${CONTACT_EMAIL}`}>
+          {CONTACT_EMAIL}
+        </a>
         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
           Instagram @{INSTAGRAM_HANDLE}
         </a>

@@ -36,7 +36,7 @@ return (
                 Specialty coffee served by the founder of Elemental Utopia.
             </p>
             <p className="bookFromPrice">
-                Bookings start from £70
+                Pricing on request
             </p>
 
         </section>
@@ -204,13 +204,13 @@ return (
             </div>
 
             <p>
-                Every booking includes everything needed to create a complete mobile coffee experience. I bring the full coffee station, professional espresso equipment, carefully selected specialty coffee, fresh milk and oat milk, compostable cups and lids, and take care of both setup and pack-down, so you can focus on enjoying your event. Every coffee is prepared and served by me, ensuring each guest receives the same care and attention from start to finish.
+                Every booking includes everything needed to create a complete mobile coffee experience. I bring the full coffee station, professional espresso equipment, carefully selected specialty coffee, milk and oat milk, compostable cups and lids, and take care of both setup and pack-down, so you can focus on enjoying your event. Every coffee is prepared and served by me, ensuring each guest receives the same care and attention from start to finish.
 
 
             </p>
 
             <p>
-                Bookings start from £70, with the final price depending on factors such as the event duration, expected number of guests, location, and any additional requirements. Once you get in touch, I'll provide a clear, no-obligation quote tailored to your event, so you'll know exactly what's included before making a decision.
+                Pricing is on request, with the final price depending on factors such as the event duration, expected number of guests, location, and any additional requirements. Once you get in touch, I'll provide a clear, no-obligation quote tailored to your event, so you'll know exactly what's included before making a decision.
             </p>
 
             <p>
@@ -332,7 +332,7 @@ return (
             </p>
 
             <p>
-                Experiences start from £70. Share your requirements using the
+                Pricing is on request. Share your requirements using the
                 form or by email for a clear, no-obligation quote.
             </p>
 
